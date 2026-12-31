@@ -1,4 +1,5 @@
 const articleLocales = {
+  "cardpilot-android-developpement": {"fr": ["CardPilot : le développement de la version Android publique commence", "CardPilot aide à trier ses cartes à collectionner et à préparer ses annonces plus vite. Le développement de sa version Android publique vient de commencer."], "en": ["CardPilot: development of the public Android version begins", "CardPilot helps you sort trading cards and prepare listings faster. Development of its public Android version has just started."]},
   "boulito-bande-annonce": {
     "fr": [
       "Boulito : la bande-annonce officielle, et tout ce qu’elle montre du jeu",

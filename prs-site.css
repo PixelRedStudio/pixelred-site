@@ -23,3 +23,4 @@
 /* Same left and right edges as the shared header (1240px, 32px or 14px gutters). */
 .prs-site .news-page{max-width:1304px}.prs-site main>:is(.hero,.section,.news-hero){max-width:1304px;padding-inline:32px}
 @media(max-width:750px){.prs-site main>:is(.hero,.section,.news-hero){padding-inline:14px}.prs-site .article-wrap{padding-inline:14px}}
+.prs-site .article-cta p{margin-bottom:18px}
