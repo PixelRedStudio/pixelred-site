@@ -1,0 +1,25 @@
+/* PixelRed Studio v2 on the games, news and article pages. Load after boutique/shop-prs-v2.css, which holds the theme and header. */
+.prs-site{--good:#7fd3a4}html[data-prs-theme=light] .prs-site{--good:#1f6b42;--game-accent:var(--red)!important}
+.prs-site .skip-link{background:var(--cta)}.prs-site .header{border-bottom:1px solid var(--border)}
+.prs-site :is(.pill,.platform,.card-number,.feature-caption){color:#fff}
+.prs-site .hero-feature{border-color:var(--border);box-shadow:none}.prs-site .detail-art{border-color:var(--border);box-shadow:none}
+.prs-site .filters button[aria-pressed=true]{color:var(--text);background:var(--panel2);border-color:var(--red)}
+.prs-site :is(.game-card,.news-card):hover{border-color:var(--red)}
+.prs-site .status{color:var(--red)}.prs-site :is(.status.available,.game-news .release-status){color:var(--good)}
+.prs-site .genre{border-color:var(--border)}.prs-site :is(.beta,.game-access,.game-news){background:none}
+.prs-site .release-note{background:var(--panel)}.prs-site .release-version{border-color:var(--border)}
+.prs-site .unavailable{background:var(--panel2);color:var(--muted);border-color:var(--border)}
+.prs-site .production-access{background:var(--panel);border-color:var(--border)}
+.prs-site .game-access>p{margin-bottom:20px}.prs-site .game-access>.button{margin:0 4px 10px 0}
+.prs-site .media-player{box-shadow:none;height:auto;aspect-ratio:16/9}
+.prs-site :is(.news-card,.article-callout,.article-cta){background:var(--panel)}.prs-site .article-callout{border-left-color:var(--red)}
+.prs-site .article-content,.prs-site .article-content :is(h2,h3,strong){color:var(--text)}
+.prs-site :is(.article-crumb,.article-content) a:not(.button){color:var(--red)}.prs-site .article-related a.button.outline{color:var(--text)}.prs-site .article-content a.button.primary{color:#fff}
+.prs-site :is(.article-content :is(p,li),.article-crumb) a:not(.button){text-decoration:underline}
+.prs-site .article-related a:not(.button){color:var(--text);display:inline-flex;align-items:center;min-height:32px}.prs-site .article-related a[aria-current=page]{text-decoration:underline}
+.prs-site .news-card .eyebrow{justify-content:flex-start}.prs-site .news-card .eyebrow time{margin-left:auto}
+.prs-site .article-hero h1{overflow-wrap:break-word}@media(max-width:420px){.prs-site .article-hero h1:lang(ru){font-size:32px}}
+.prs-site .article-related{gap:4px 12px;margin-bottom:12px}
+/* Same left and right edges as the shared header (1240px, 32px or 14px gutters). */
+.prs-site .news-page{max-width:1304px}.prs-site main>:is(.hero,.section,.news-hero){max-width:1304px;padding-inline:32px}
+@media(max-width:750px){.prs-site main>:is(.hero,.section,.news-hero){padding-inline:14px}.prs-site .article-wrap{padding-inline:14px}}
