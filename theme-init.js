@@ -1,0 +1,1 @@
+(()=>{"use strict";document.documentElement.dataset.js="true";let selected=null;try{selected=localStorage.getItem('prs-theme')}catch{};if(location.protocol==='file:'){const query=new URLSearchParams(location.search).get('theme');if(query==='light'||query==='dark')selected=query;}document.documentElement.dataset.theme=selected==='light'?'light':'dark';})();

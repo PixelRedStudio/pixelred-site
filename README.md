@@ -47,6 +47,11 @@ par des locuteurs natifs reste à prévoir. Aucun suivi analytique ni formulaire
 de collecte n'est ajouté. Les clés et sauvegardes des jeux restent hors du site.
 Vérifier les changements distants avant de publier; préserver les pages légales.
 
+## Vitrine FR/EN
+
+`index.html`, `en/`, `produits/`, `gaming/`, `software/`, `ai/`, `lab/`, `beta/`, `studio/`, `support/`, `presse/` et `contact/` sont générés par `build_site.py`, conservé hors du dépôt : ne pas les modifier à la main. Styles et scripts : `styles.css`, `site.js`, `theme-init.js`, `assets/`.
+L’ancien accueil en onze langues est dans `jeux/`. L’accueil y redirige les liens `?lang=` et les visiteurs dont la langue n’est ni le français ni l’anglais.
+
 ## Boutique PC
 
 `boutique/` présente Boulito Windows au prix fixé de 4,99 € TTC. Parcours FR/EN, achat sans compte, paiement Stripe et livraison par e-mail préparés. `boutique/config.js` ne reçoit que l’adresse publique du service ; aucune clé ni fichier du jeu dans ce dépôt. Sans service raccordé, le bouton indique clairement « Bientôt disponible » et aucun paiement n’est possible.
