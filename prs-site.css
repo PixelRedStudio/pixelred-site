@@ -1,6 +1,6 @@
 /* PixelRed Studio v2 on the games, news and article pages. Load after boutique/shop-prs-v2.css, which holds the theme and header. */
 .prs-site{--good:#7fd3a4}html[data-prs-theme=light] .prs-site{--good:#1f6b42;--game-accent:var(--red)!important}
-.prs-site .skip-link{background:var(--cta)}.prs-site .header{border-bottom:1px solid var(--border)}
+.prs-site .skip-link{background:var(--cta)}
 .prs-site :is(.pill,.platform,.card-number,.feature-caption){color:#fff}
 .prs-site .hero-feature{border-color:var(--border);box-shadow:none}.prs-site .detail-art{border-color:var(--border);box-shadow:none}
 .prs-site .filters button[aria-pressed=true]{color:var(--text);background:var(--panel2);border-color:var(--red)}

@@ -1,7 +1,7 @@
 (()=>{"use strict";
  const root=document.documentElement;
  const theme=document.querySelector('[data-theme-toggle]');
- const lang=root.lang,menu=document.querySelector('[data-menu]'),nav=document.querySelector('.navlinks');
+ const lang=root.lang;
  const tr=(fr,en)=>lang==='fr'?fr:en;
  function persistTheme(){
    try{localStorage.setItem('prs-theme',root.dataset.theme)}catch{}
@@ -28,11 +28,6 @@
  // The existing shop, news and game pages read this key.
  try{localStorage.setItem('pixelred-language',lang)}catch{}
  theme?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';persistTheme();updateTheme()});
- function closeMenu(focus=false){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label',tr('Ouvrir le menu','Open menu'));if(focus)menu?.focus()}
- menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?tr('Fermer le menu','Close menu'):tr('Ouvrir le menu','Open menu'));if(open)nav.querySelector('a')?.focus()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.contains('open'))closeMenu(true)});
- document.addEventListener('click',e=>{if(nav?.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
- window.matchMedia('(min-width: 1101px)').addEventListener('change',()=>closeMenu());
  const buttons=[...document.querySelectorAll('[data-filter]')],search=document.querySelector('[data-search]'),cards=[...document.querySelectorAll('[data-product]')],count=document.querySelector('[data-result-count]'),resultLabel=document.querySelector('[data-result-label]'),reset=document.querySelector('[data-reset]'),empty=document.querySelector('[data-empty]');
  let filter='all';
  const normalize=s=>s.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
