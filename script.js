@@ -39,6 +39,7 @@ function setLanguage(value){
  languagePicker.value=language;
  document.getElementById('language-flag').src=assetRoot+'site_assets/flags/'+language+'.svg';
  document.title=pageGame?games[pageGame].name+' — PixelRed Studio':'PixelRed Studio — Boulito · TapSafe · Flickerun · Moltillion';
+ document.querySelectorAll('[data-beta-page]').forEach(link=>{link.href=assetRoot+(language==='fr'?'beta/':'en/beta/')});
  document.querySelectorAll('[data-game-page]').forEach(link=>{
   link.href=assetRoot+gamePath(link.dataset.gamePage,language);
  });
