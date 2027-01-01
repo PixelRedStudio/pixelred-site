@@ -2,7 +2,6 @@
  const root=document.documentElement;
  const theme=document.querySelector('[data-theme-toggle]');
  const lang=root.lang;
- const tr=(fr,en)=>lang==='fr'?fr:en;
  function persistTheme(){
    try{localStorage.setItem('prs-theme',root.dataset.theme)}catch{}
    if(location.protocol!=='file:')return;
@@ -19,7 +18,7 @@
  function updateTheme(){
    const light=root.dataset.theme==='light';
    if(theme){
-     theme.setAttribute('aria-label',light?tr('Activer le mode sombre','Enable dark mode'):tr('Activer le mode clair','Enable light mode'));
+     theme.setAttribute('aria-label',light?theme.dataset.dark:theme.dataset.light);
      theme.setAttribute('aria-pressed',String(light));
      theme.innerHTML=light?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A9 9 0 0 1 8.6 3.6a9 9 0 1 0 11.8 11.8z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
    }
@@ -34,7 +33,7 @@
  function apply(){
    let n=0;const q=normalize(search?.value.trim()||'');
    for(const card of cards){const ok=(filter==='all'||card.dataset.tags.split(' ').includes(filter))&&normalize(card.textContent).includes(q);card.hidden=!ok;if(ok)n++}
-   if(empty)empty.hidden=n!==0;if(count)count.textContent=String(n);if(resultLabel)resultLabel.textContent=n===1?tr('projet affiché','project displayed'):tr('projets affichés','projects displayed');
+   if(empty)empty.hidden=n!==0;if(count)count.textContent=String(n);if(resultLabel)resultLabel.textContent=n===1?resultLabel.dataset.one:resultLabel.dataset.many;
    if(reset)reset.hidden=filter==='all'&&!q;
  }
  function selectFilter(value){filter=value;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter===value)));apply()}

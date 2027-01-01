@@ -30,3 +30,7 @@
 /* Without JavaScript: the menu stays visible and the buttons that need it are hidden. */
 :root:not([data-js]) .topbar :is(.icon-button,.language){display:none}
 @media(max-width:1180px){:root:not([data-js]) .topbar .nav-shell{height:auto;flex-wrap:wrap;padding:12px 0}:root:not([data-js]) .topbar .navlinks{position:static;display:flex;flex-basis:100%;order:3;max-height:none;overflow:visible;padding:0;border:0}}
+/* Long words in headings, German above all, on phones. */
+@media(max-width:600px){h1,h2,h3{overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:14 5 4}}
+/* Japanese and Korean headings break between words. */
+:is(h1,h2,h3):lang(ja){word-break:auto-phrase;overflow-wrap:anywhere}:is(h1,h2,h3):lang(ko){word-break:keep-all}

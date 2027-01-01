@@ -39,7 +39,7 @@ function setLanguage(value){
  languagePicker.value=language;
  document.getElementById('language-flag').src=assetRoot+'site_assets/flags/'+language+'.svg';
  document.title=pageGame?games[pageGame].name+' — PixelRed Studio':'PixelRed Studio — Boulito · TapSafe · Flickerun · Moltillion';
- document.querySelectorAll('[data-beta-page]').forEach(link=>{link.href=assetRoot+(language==='fr'?'beta/':'en/beta/')});
+ document.querySelectorAll('[data-beta-page]').forEach(link=>{link.href=assetRoot+(language==='fr'?'':language+'/')+'beta/'});
  document.querySelectorAll('[data-game-page]').forEach(link=>{
   link.href=assetRoot+gamePath(link.dataset.gamePage,language);
  });
@@ -47,6 +47,8 @@ function setLanguage(value){
  document.querySelectorAll('[data-home-section]').forEach(link=>{link.href=assetRoot+'?lang='+language+'#'+link.dataset.homeSection;});
  document.querySelectorAll('[data-shop-link]').forEach(link=>{link.href=assetRoot+'boutique/?lang='+language+link.dataset.shopLink;});
  document.querySelectorAll('[data-news-link]').forEach(link=>{link.href=assetRoot+'actualites/?lang='+language;});
+ const intro=document.querySelector('.detail-intro,h1+p');
+ if(intro&&language!=='fr')document.querySelector('meta[name="description"]').content=intro.textContent;
  try{localStorage.setItem('pixelred-language',language);}catch(_){}
  updateFilter();
  if(typeof updateGameMedia==='function')updateGameMedia(language,assetRoot);
