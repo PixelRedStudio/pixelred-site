@@ -7,9 +7,11 @@ const strings=window.PIXELRED_SHOP_STRINGS;
 const locales={fr:'fr-FR',en:'en-IE',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-PT',pl:'pl-PL',ru:'ru-RU',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
 let language='fr',available=false,testMode=true,orderStatus='checking',buying=false,recovering=false,serviceOffline=false,purchaseMessageKey='',recoveryMessageKey='';
 function text(key){return strings[language][key]||strings.en[key]||key;}
+const frenchTitle=document.title;
 function render(){
  document.documentElement.lang=language;
- document.title=(pageType==='conditions'?text('legalTermsTitle'):pageType==='privacy'?text('privacyTitle'):isThanks?'Boulito':text('navShop'))+' — PixelRed Studio';
+ document.title=(pageType==='conditions'?text('legalTermsTitle'):pageType==='privacy'?text('privacyTitle'):isThanks?'Boulito':'Boulito PC · '+text('navShop'))+' — PixelRed Studio';
+ if(isStore&&language==='fr')document.title=frenchTitle;
  document.querySelectorAll('[data-shop-text]').forEach(node=>{node.textContent=text(node.dataset.shopText);});
  document.querySelectorAll('[data-i18n]').forEach(node=>{if(strings[language][node.dataset.i18n])node.textContent=text(node.dataset.i18n);});
  for(const [attribute,dataset]of [['alt','shopAlt'],['aria-label','shopAria']])document.querySelectorAll('[data-'+attribute.replace('aria-label','shop-aria').replace('alt','shop-alt')+']').forEach(node=>node.setAttribute(attribute,text(node.dataset[dataset])));
@@ -42,7 +44,7 @@ let stored;try{stored=localStorage.getItem('pixelred-language');}catch{}
 const query=new URLSearchParams(location.search);
 const fromDemo=query.get('source')==='boulito-demo';
 if(isStore&&fromDemo){try{window.goatcounter?.count?.({path:'boulito-demo-store-arrival',title:'Boulito store visit from completed demo',event:true});}catch{}}
-const requested=query.get('lang')||stored||navigator.language;
+const requested=query.get('lang')||stored||(pageType==='store'&&/^en/i.test(navigator.language)?'fr':navigator.language); // Googlebot is an English browser: the store stays French unless English is chosen
 const normalise=value=>String(value||'').toLowerCase().split(/[-_]/)[0];
 language=Object.hasOwn(strings,normalise(requested))?normalise(requested):'en';
 document.getElementById('language').addEventListener('change',event=>{language=event.target.value;try{localStorage.setItem('pixelred-language',language);}catch{}const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);render();});render();

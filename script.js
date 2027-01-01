@@ -8,7 +8,8 @@ let language='fr',activeFilter='all',storedLanguage=null;
 try{storedLanguage=localStorage.getItem('pixelred-language');}catch(_){}
 const params=new URLSearchParams(location.search);
 const supported=Object.keys(flags);
-const browserLanguage=(navigator.language||'fr').slice(0,2).toLowerCase();
+// Like the home page: English only when chosen, so that Googlebot (an English browser) indexes the French page.
+const browserLanguage=(navigator.language||'fr').slice(0,2).toLowerCase().replace('en','fr');
 const initialLanguage=[params.get('lang'),pageLanguage,storedLanguage,browserLanguage,'fr'].find(value=>supported.includes(value));
 function gamePath(game,lang){
  const path='games/'+game+'/';
@@ -28,6 +29,7 @@ function updateFilter(){
  document.querySelectorAll('[data-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===activeFilter)));
  result.textContent=count+' / 4';
 }
+const frenchTitle=document.title;
 function setLanguage(value){
  language=supported.includes(value)?value:'fr';
  document.documentElement.lang=language;
@@ -38,7 +40,8 @@ function setLanguage(value){
  });
  languagePicker.value=language;
  document.getElementById('language-flag').src=assetRoot+'site_assets/flags/'+language+'.svg';
- document.title=pageGame?games[pageGame].name+' — PixelRed Studio':'PixelRed Studio — Boulito · TapSafe · Flickerun · Moltillion';
+ const genre=document.querySelector('.detail-genre');
+ document.title=language==='fr'?frenchTitle:pageGame?games[pageGame].name+': '+genre.textContent+' | PixelRed Studio':'PixelRed Studio — Boulito · TapSafe · Flickerun · Moltillion';
  document.querySelectorAll('[data-beta-page]').forEach(link=>{link.href=assetRoot+(language==='fr'?'':language+'/')+'beta/'});
  document.querySelectorAll('[data-game-page]').forEach(link=>{
   link.href=assetRoot+gamePath(link.dataset.gamePage,language);
